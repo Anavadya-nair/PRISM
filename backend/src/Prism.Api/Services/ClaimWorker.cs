@@ -10,16 +10,29 @@ namespace Prism.Api.Services;
 /// Claims are taken in submission order so that sum-insured balances accumulate chronologically.
 /// Also runs the initial risk scoring + care-gap build, and dynamic re-scoring after new admissions.
 /// </summary>
+/// <summary>
+/// Wakes the worker as soon as a claim is submitted or documents arrive, so a claim does not wait for the next
+/// poll. The poll interval remains as the fallback (retries, timeouts, and claims written by another instance).
+/// </summary>
+public sealed class WorkerSignal
+{
+    private readonly SemaphoreSlim _sem = new(0, 1);
+    public void Notify() { try { _sem.Release(); } catch (SemaphoreFullException) { /* already signalled */ } }
+    public Task<bool> WaitAsync(TimeSpan timeout, CancellationToken ct) => _sem.WaitAsync(timeout, ct);
+}
+
 public class ClaimWorker : BackgroundService
 {
     private readonly IServiceScopeFactory _scopes;
     private readonly ILogger<ClaimWorker> _log;
     private readonly TimeSpan _interval;
+    private readonly WorkerSignal _signal;
 
-    public ClaimWorker(IServiceScopeFactory scopes, ILogger<ClaimWorker> log, IConfiguration cfg)
+    public ClaimWorker(IServiceScopeFactory scopes, ILogger<ClaimWorker> log, IConfiguration cfg, WorkerSignal signal)
     {
         _scopes = scopes;
         _log = log;
+        _signal = signal;
         _interval = TimeSpan.FromSeconds(double.Parse(cfg["Worker:IntervalSeconds"] ?? "5"));
     }
 
@@ -30,7 +43,7 @@ public class ClaimWorker : BackgroundService
             try
             {
                 var busy = await TickAsync(ct);
-                if (!busy) await Task.Delay(_interval, ct);
+                if (!busy) await _signal.WaitAsync(_interval, ct);
             }
             catch (OperationCanceledException) when (ct.IsCancellationRequested) { }
             catch (Exception ex)

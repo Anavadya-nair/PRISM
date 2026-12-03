@@ -60,6 +60,7 @@ builder.Services.AddRateLimiter(o =>
 // ---------------- application services ----------------
 builder.Services.AddSingleton<Clock>();
 builder.Services.AddSingleton<ReferenceData>();
+builder.Services.AddSingleton<WorkerSignal>();
 builder.Services.AddScoped<SettingsService>();
 builder.Services.AddScoped<AuditService>();
 builder.Services.AddScoped<NotificationService>();

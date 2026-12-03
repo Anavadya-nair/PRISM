@@ -19,10 +19,11 @@ public class ClaimIntake
     private readonly IConfiguration _cfg;
     private readonly IWebHostEnvironment _env;
     private readonly ClaimProcessor _processor;
+    private readonly WorkerSignal _signal;
 
-    public ClaimIntake(PrismDbContext db, ReferenceData reference, AuditService audit, Clock clock, IConfiguration cfg, IWebHostEnvironment env, ClaimProcessor processor)
+    public ClaimIntake(PrismDbContext db, ReferenceData reference, AuditService audit, Clock clock, IConfiguration cfg, IWebHostEnvironment env, ClaimProcessor processor, WorkerSignal signal)
     {
-        _db = db; _ref = reference; _audit = audit; _clock = clock; _cfg = cfg; _env = env; _processor = processor;
+        _db = db; _ref = reference; _audit = audit; _clock = clock; _cfg = cfg; _env = env; _processor = processor; _signal = signal;
     }
 
     public async Task<(Claim? Claim, bool Created, string? Error)> CreateAsync(SubmitClaimDto dto, string memberId, string source, string actor)
@@ -64,6 +65,7 @@ public class ClaimIntake
         _db.ClaimStateHistory.Add(new ClaimStateHistory { ClaimId = claim.Id, ToState = ClaimState.Received, Actor = actor, Reason = $"Submitted via {source.ToLowerInvariant()}", At = _clock.Now });
         await _db.SaveChangesAsync();
         await _audit.AppendAsync(actor, "CLAIM_SUBMITTED", "Claim", claim.Id, new { claim.ClaimNumber, claim.ClaimedAmount, source, claim.ClaimType });
+        _signal.Notify();
         return (claim, true, null);
     }
 
@@ -101,6 +103,7 @@ public class ClaimIntake
         await _db.SaveChangesAsync();
         await _audit.AppendAsync(actor, "DOCUMENT_UPLOADED", "Claim", claim.Id, new { docType, size = bytes.Length });
         await _processor.DocumentsArrivedAsync(claim);
+        _signal.Notify();
         return (true, null);
     }
 }
