@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --color-brand-50: #eef5fd;
+  --color-brand-100: #cce3fd;
+  --color-brand-500: #257de0;
+  --color-brand-600: #2370cd;
+  --color-brand-700: #1b64be;
+  --color-ink: #191919;
+  --color-ink-2: #666666;
+}
+
+/* Chart colour roles (dataviz reference palette). Charts read these, never raw hex. */
+:root {
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --seq-250: #84b9f3;
+  --seq-450: #257de0;
+  --seq-650: #0f4a96;
+  --grid: #e5e7eb;
+  --axis: #666666;
+  --status-good: #008a17;
+  --status-warning: #b26b00;
+  --status-critical: #d03b3b;
+}
+
+html, body, #root { height: 100%; }
+body { @apply bg-slate-50 text-ink antialiased; }
+.tabular { font-variant-numeric: tabular-nums; }
