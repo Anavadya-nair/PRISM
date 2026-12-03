@@ -1,0 +1,6 @@
+room_category,rate_per_day_inr,is_icu
+GENERAL,1500,0
+SEMI_PRIVATE,3000,0
+PRIVATE,5000,0
+DELUXE,8000,0
+ICU,9000,1

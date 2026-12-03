@@ -1,0 +1,46 @@
+{
+  "version": "cg-2026.1",
+  "note": "Monitoring-gap rules only. The engine never recommends treatment. Each rule must be clinically validated before any real use; verify citations against the current edition of each source before submission.",
+  "rules": [
+    {
+      "ruleId": "CG-DM-HBA1C",
+      "name": "HbA1c monitoring overdue",
+      "conditionCodes": ["44054006"],
+      "conditionName": "Type 2 diabetes",
+      "testCode": "4548-4",
+      "testName": "HbA1c",
+      "intervalMonths": 6,
+      "source": "American Diabetes Association, Standards of Care in Diabetes, Section 6 (Glycemic Goals): A1C at least twice yearly"
+    },
+    {
+      "ruleId": "CG-DM-KIDNEY",
+      "name": "Kidney function test overdue",
+      "conditionCodes": ["44054006"],
+      "conditionName": "Type 2 diabetes",
+      "testCode": "33914-3",
+      "testName": "eGFR",
+      "intervalMonths": 12,
+      "source": "American Diabetes Association, Standards of Care in Diabetes, Section 11 (Chronic Kidney Disease and Risk Management): eGFR at least annually"
+    },
+    {
+      "ruleId": "CG-HTN-BP",
+      "name": "Blood pressure reading overdue",
+      "conditionCodes": ["38341003"],
+      "conditionName": "Hypertension",
+      "testCode": "8480-6",
+      "testName": "Blood pressure (systolic)",
+      "intervalMonths": 3,
+      "source": "National hypertension treatment protocol (India Hypertension Control Initiative): regular follow-up BP measurement"
+    },
+    {
+      "ruleId": "CG-CKD-EGFR",
+      "name": "CKD kidney function monitoring overdue",
+      "conditionCodes": ["433144002"],
+      "conditionName": "Chronic kidney disease stage 3",
+      "testCode": "33914-3",
+      "testName": "eGFR",
+      "intervalMonths": 12,
+      "source": "KDIGO Clinical Practice Guideline for the Evaluation and Management of CKD: at least annual eGFR monitoring"
+    }
+  ]
+}

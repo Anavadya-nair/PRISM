@@ -1,0 +1,22 @@
+package_code,description,specialty,kind,base_rate_inr,typical_los,icu_days,implant_inr,is_accident,procedure_code,allowed_diagnoses,specific_disease_waiting
+PKG-CARD-PCI,Coronary angioplasty with single stent,Cardiology,Surgical,150000,4,1,30000,0,PRC-PCI,22298006;53741008,0
+PKG-CARD-MI-MED,Acute myocardial infarction - medical management,Cardiology,Medical,60000,5,2,0,0,,22298006,0
+PKG-CARD-HF,Heart failure - medical management,Cardiology,Medical,45000,5,1,0,0,,84114007,0
+PKG-NEUR-STROKE,Stroke - medical management,Neurology,Medical,80000,7,2,0,0,,230690007,0
+PKG-MED-PNEU,Pneumonia,General Medicine,Medical,35000,5,0,0,0,,233604007,0
+PKG-MED-COPD,COPD acute exacerbation,Pulmonology,Medical,30000,4,0,0,0,,PRISM-A-COPDX,0
+PKG-MED-ASTHMA,Acute severe asthma,Pulmonology,Medical,22000,3,0,0,0,,PRISM-A-ASTHX,0
+PKG-MED-DKA,Uncontrolled diabetes / diabetic ketoacidosis,General Medicine,Medical,40000,4,1,0,0,,PRISM-A-DKA,0
+PKG-NEPH-AKI,Acute kidney injury on chronic kidney disease,Nephrology,Medical,50000,5,1,0,0,,PRISM-A-AKI,0
+PKG-MED-DENGUE,Dengue fever,General Medicine,Medical,25000,4,0,0,0,,PRISM-A-DENGUE,0
+PKG-MED-FEVER,Acute febrile illness,General Medicine,Medical,18000,3,0,0,0,,PRISM-A-FEVER,0
+PKG-GSUR-APPX,Laparoscopic appendectomy,General Surgery,Surgical,45000,3,0,0,0,PRC-APPX,74400008,0
+PKG-GSUR-HERNIA,Laparoscopic inguinal hernia repair,General Surgery,Surgical,50000,2,0,8000,0,PRC-HERNIA,PRISM-A-HERNIA,1
+PKG-GSUR-CHOLE,Laparoscopic cholecystectomy,General Surgery,Surgical,55000,3,0,0,0,PRC-CHOLE,PRISM-A-GALL,1
+PKG-OPHT-CAT,Cataract phacoemulsification with IOL (per eye),Ophthalmology,DayCare,30000,1,0,8000,0,PRC-CAT,PRISM-A-CAT,1
+PKG-ORTH-TKR,Total knee replacement (unilateral),Orthopaedics,Surgical,180000,5,0,60000,0,PRC-TKR,239873007,1
+PKG-ORTH-ORIF,Fracture fixation (open reduction internal fixation),Orthopaedics,Surgical,70000,4,0,15000,1,PRC-ORIF,PRISM-A-FRACT,0
+PKG-OBG-DEL,Normal delivery,Obstetrics,Medical,30000,2,0,0,0,,PRISM-A-DELIV,0
+PKG-ONC-CHEMO,Chemotherapy cycle (day care),Oncology,DayCare,40000,1,0,0,0,PRC-CHEMO,363346000,0
+PKG-COSM-RHINO,Cosmetic rhinoplasty,Plastic Surgery,Surgical,90000,2,0,0,0,PRC-RHINO,PRISM-A-COSM,0
+PKG-MED-GEN,General medical admission,General Medicine,Medical,20000,3,0,0,0,,*,0

@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+*.egg-info/
+
+# Generated data and model artefacts (rebuilt by `python -m prism_ml.pipeline all`)
+data/synthea/
+data/generated/
+ml-service/artifacts/
+mlruns/
+
+# .NET
+bin/
+obj/
+*.user
+*.db
+*.db-shm
+*.db-wal
+backend/src/Prism.Api/storage/
+
+# Node
+node_modules/
+dist/
+frontend/.vite/
+
+# Editors / OS
+.vs/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env
+*.pfx
+appsettings.Local.json

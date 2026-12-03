@@ -1,0 +1,157 @@
+{
+  "note": "Synthetic products modelled on common Indian retail indemnity wordings. Not any insurer's actual product. Clause IDs refer to the PRISM sample policy wording in docs/PROJECT_DOCUMENTATION.md (Appendix A).",
+  "products": [
+    {
+      "productCode": "BASIC",
+      "name": "PRISM Basic Care",
+      "sumInsuredOptions": [300000, 500000],
+      "versions": [
+        {
+          "version": "BASIC-v2023.1",
+          "effectiveFrom": "2015-01-01",
+          "rules": [
+            { "key": "INITIAL_WAITING_DAYS", "value": "30", "clause": "4.1" },
+            { "key": "SPECIFIC_WAITING_MONTHS", "value": "24", "clause": "4.2" },
+            { "key": "PED_WAITING_MONTHS", "value": "48", "clause": "4.3" },
+            { "key": "MORATORIUM_MONTHS", "value": "96", "clause": "4.4" },
+            { "key": "ROOM_RENT_CAP_PCT", "value": "1.0", "clause": "3.2" },
+            { "key": "ICU_CAP_PCT", "value": "2.0", "clause": "3.2" },
+            { "key": "PROPORTIONATE_DEDUCTION", "value": "true", "clause": "3.3" },
+            { "key": "CONSUMABLES_COVERED", "value": "false", "clause": "6.2" },
+            { "key": "EXCLUDED_PACKAGES", "value": "PKG-COSM-RHINO;PKG-OBG-DEL", "clause": "5.1" },
+            { "key": "SUBLIMIT:PKG-OPHT-CAT", "value": "40000", "clause": "3.4" },
+            { "key": "SUBLIMIT:PKG-ORTH-TKR", "value": "150000", "clause": "3.4" },
+            { "key": "COPAY_PCT", "value": "0", "clause": "7.1" },
+            { "key": "COPAY_PCT_ENTRY_AGE_61", "value": "20", "clause": "7.1" }
+          ]
+        },
+        {
+          "version": "BASIC-v2024.1",
+          "effectiveFrom": "2024-04-01",
+          "rules": [
+            { "key": "INITIAL_WAITING_DAYS", "value": "30", "clause": "4.1" },
+            { "key": "SPECIFIC_WAITING_MONTHS", "value": "24", "clause": "4.2" },
+            { "key": "PED_WAITING_MONTHS", "value": "36", "clause": "4.3" },
+            { "key": "MORATORIUM_MONTHS", "value": "60", "clause": "4.4" },
+            { "key": "ROOM_RENT_CAP_PCT", "value": "1.0", "clause": "3.2" },
+            { "key": "ICU_CAP_PCT", "value": "2.0", "clause": "3.2" },
+            { "key": "PROPORTIONATE_DEDUCTION", "value": "true", "clause": "3.3" },
+            { "key": "CONSUMABLES_COVERED", "value": "false", "clause": "6.2" },
+            { "key": "EXCLUDED_PACKAGES", "value": "PKG-COSM-RHINO;PKG-OBG-DEL", "clause": "5.1" },
+            { "key": "SUBLIMIT:PKG-OPHT-CAT", "value": "40000", "clause": "3.4" },
+            { "key": "SUBLIMIT:PKG-ORTH-TKR", "value": "150000", "clause": "3.4" },
+            { "key": "COPAY_PCT", "value": "0", "clause": "7.1" },
+            { "key": "COPAY_PCT_ENTRY_AGE_61", "value": "20", "clause": "7.1" }
+          ]
+        }
+      ]
+    },
+    {
+      "productCode": "COMP",
+      "name": "PRISM Comprehensive",
+      "sumInsuredOptions": [500000, 1000000, 2500000],
+      "versions": [
+        {
+          "version": "COMP-v2023.1",
+          "effectiveFrom": "2015-01-01",
+          "rules": [
+            { "key": "INITIAL_WAITING_DAYS", "value": "30", "clause": "4.1" },
+            { "key": "SPECIFIC_WAITING_MONTHS", "value": "24", "clause": "4.2" },
+            { "key": "PED_WAITING_MONTHS", "value": "36", "clause": "4.3" },
+            { "key": "MORATORIUM_MONTHS", "value": "96", "clause": "4.4" },
+            { "key": "ROOM_RENT_CAP_PCT", "value": "0", "clause": "3.2" },
+            { "key": "ICU_CAP_PCT", "value": "0", "clause": "3.2" },
+            { "key": "PROPORTIONATE_DEDUCTION", "value": "false", "clause": "3.3" },
+            { "key": "CONSUMABLES_COVERED", "value": "true", "clause": "6.2" },
+            { "key": "EXCLUDED_PACKAGES", "value": "PKG-COSM-RHINO", "clause": "5.1" },
+            { "key": "SUBLIMIT:PKG-OBG-DEL", "value": "50000", "clause": "3.4" },
+            { "key": "COPAY_PCT", "value": "0", "clause": "7.1" },
+            { "key": "COPAY_PCT_ENTRY_AGE_61", "value": "0", "clause": "7.1" }
+          ]
+        },
+        {
+          "version": "COMP-v2024.1",
+          "effectiveFrom": "2024-04-01",
+          "rules": [
+            { "key": "INITIAL_WAITING_DAYS", "value": "30", "clause": "4.1" },
+            { "key": "SPECIFIC_WAITING_MONTHS", "value": "24", "clause": "4.2" },
+            { "key": "PED_WAITING_MONTHS", "value": "24", "clause": "4.3" },
+            { "key": "MORATORIUM_MONTHS", "value": "60", "clause": "4.4" },
+            { "key": "ROOM_RENT_CAP_PCT", "value": "0", "clause": "3.2" },
+            { "key": "ICU_CAP_PCT", "value": "0", "clause": "3.2" },
+            { "key": "PROPORTIONATE_DEDUCTION", "value": "false", "clause": "3.3" },
+            { "key": "CONSUMABLES_COVERED", "value": "true", "clause": "6.2" },
+            { "key": "EXCLUDED_PACKAGES", "value": "PKG-COSM-RHINO", "clause": "5.1" },
+            { "key": "SUBLIMIT:PKG-OBG-DEL", "value": "50000", "clause": "3.4" },
+            { "key": "COPAY_PCT", "value": "0", "clause": "7.1" },
+            { "key": "COPAY_PCT_ENTRY_AGE_61", "value": "0", "clause": "7.1" }
+          ]
+        }
+      ]
+    },
+    {
+      "productCode": "SENIOR",
+      "name": "PRISM Senior Shield",
+      "sumInsuredOptions": [300000, 500000, 1000000],
+      "versions": [
+        {
+          "version": "SENIOR-v2023.1",
+          "effectiveFrom": "2015-01-01",
+          "rules": [
+            { "key": "INITIAL_WAITING_DAYS", "value": "30", "clause": "4.1" },
+            { "key": "SPECIFIC_WAITING_MONTHS", "value": "24", "clause": "4.2" },
+            { "key": "PED_WAITING_MONTHS", "value": "48", "clause": "4.3" },
+            { "key": "MORATORIUM_MONTHS", "value": "96", "clause": "4.4" },
+            { "key": "ROOM_RENT_CAP_PCT", "value": "1.0", "clause": "3.2" },
+            { "key": "ICU_CAP_PCT", "value": "2.0", "clause": "3.2" },
+            { "key": "PROPORTIONATE_DEDUCTION", "value": "true", "clause": "3.3" },
+            { "key": "CONSUMABLES_COVERED", "value": "false", "clause": "6.2" },
+            { "key": "EXCLUDED_PACKAGES", "value": "PKG-COSM-RHINO;PKG-OBG-DEL", "clause": "5.1" },
+            { "key": "SUBLIMIT:PKG-OPHT-CAT", "value": "50000", "clause": "3.4" },
+            { "key": "SUBLIMIT:PKG-ORTH-TKR", "value": "150000", "clause": "3.4" },
+            { "key": "COPAY_PCT", "value": "20", "clause": "7.1" },
+            { "key": "COPAY_PCT_ENTRY_AGE_61", "value": "20", "clause": "7.1" }
+          ]
+        },
+        {
+          "version": "SENIOR-v2024.1",
+          "effectiveFrom": "2024-04-01",
+          "rules": [
+            { "key": "INITIAL_WAITING_DAYS", "value": "30", "clause": "4.1" },
+            { "key": "SPECIFIC_WAITING_MONTHS", "value": "24", "clause": "4.2" },
+            { "key": "PED_WAITING_MONTHS", "value": "36", "clause": "4.3" },
+            { "key": "MORATORIUM_MONTHS", "value": "60", "clause": "4.4" },
+            { "key": "ROOM_RENT_CAP_PCT", "value": "1.0", "clause": "3.2" },
+            { "key": "ICU_CAP_PCT", "value": "2.0", "clause": "3.2" },
+            { "key": "PROPORTIONATE_DEDUCTION", "value": "true", "clause": "3.3" },
+            { "key": "CONSUMABLES_COVERED", "value": "false", "clause": "6.2" },
+            { "key": "EXCLUDED_PACKAGES", "value": "PKG-COSM-RHINO;PKG-OBG-DEL", "clause": "5.1" },
+            { "key": "SUBLIMIT:PKG-OPHT-CAT", "value": "50000", "clause": "3.4" },
+            { "key": "SUBLIMIT:PKG-ORTH-TKR", "value": "150000", "clause": "3.4" },
+            { "key": "COPAY_PCT", "value": "20", "clause": "7.1" },
+            { "key": "COPAY_PCT_ENTRY_AGE_61", "value": "20", "clause": "7.1" }
+          ]
+        }
+      ]
+    }
+  ],
+  "requiredDocuments": {
+    "CASHLESS": ["PRE_AUTH_FORM", "DISCHARGE_SUMMARY", "FINAL_BILL", "INVESTIGATION_REPORTS", "ID_PROOF"],
+    "REIMBURSEMENT": ["CLAIM_FORM", "DISCHARGE_SUMMARY", "FINAL_BILL", "PAYMENT_RECEIPTS", "INVESTIGATION_REPORTS", "ID_PROOF", "CANCELLED_CHEQUE"]
+  },
+  "itemCategories": {
+    "proportionateDeductionApplies": ["ROOM_RENT", "NURSING", "PROFESSIONAL_FEES", "OT_CHARGES", "OTHER"],
+    "proportionateDeductionExempt": ["ICU", "PHARMACY", "CONSUMABLES", "IMPLANTS", "DIAGNOSTICS"]
+  },
+  "pedRelated": {
+    "22298006": ["53741008", "38341003", "44054006", "55822004"],
+    "84114007": ["84114007", "53741008", "38341003"],
+    "230690007": ["38341003", "44054006", "55822004"],
+    "PRISM-A-COPDX": ["13645005"],
+    "PRISM-A-ASTHX": ["195967001"],
+    "PRISM-A-DKA": ["44054006"],
+    "PRISM-A-AKI": ["433144002", "44054006", "38341003"],
+    "239873007": ["239873007", "162864005"],
+    "363346000": ["363346000"]
+  }
+}
