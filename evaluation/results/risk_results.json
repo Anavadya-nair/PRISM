@@ -1,0 +1,231 @@
+{
+  "target": "next-12-month cost in top 10%",
+  "train_index_dates": [
+    "2021-01-01",
+    "2022-01-01",
+    "2023-01-01"
+  ],
+  "calibration_index_date": "2024-01-01",
+  "test_index_date": "2025-01-01",
+  "rows": {
+    "train": 47961,
+    "calibration": 15987,
+    "test": 4013
+  },
+  "test_prevalence": 0.1004,
+  "models": {
+    "heuristic_last_year_cost": {
+      "pr_auc": 0.2301,
+      "roc_auc": 0.6787
+    },
+    "logistic_regression": {
+      "pr_auc": 0.4179,
+      "roc_auc": 0.7441
+    },
+    "random_forest": {
+      "pr_auc": 0.3794,
+      "roc_auc": 0.7475
+    },
+    "xgboost": {
+      "pr_auc": 0.4208,
+      "roc_auc": 0.7448,
+      "params": {
+        "depth": 3,
+        "lr": 0.05,
+        "n": 400
+      }
+    },
+    "stacking": {
+      "pr_auc": 0.4164,
+      "roc_auc": 0.7517
+    }
+  },
+  "xgb_tuning": [
+    {
+      "depth": 3,
+      "lr": 0.05,
+      "n": 400,
+      "cv_pr_auc": 0.4424
+    },
+    {
+      "depth": 4,
+      "lr": 0.05,
+      "n": 400,
+      "cv_pr_auc": 0.4381
+    },
+    {
+      "depth": 5,
+      "lr": 0.03,
+      "n": 600,
+      "cv_pr_auc": 0.4344
+    }
+  ],
+  "selection": {
+    "rule": "ship stacking only if PR-AUC(stacking) - PR-AUC(xgboost) >= 0.01",
+    "margin": -0.0044,
+    "shipped": "xgboost"
+  },
+  "shipped": {
+    "pr_auc": 0.4208,
+    "roc_auc": 0.7448,
+    "brier": 0.0729,
+    "brier_uncalibrated": 0.1869,
+    "at_high_band": {
+      "threshold": 0.3,
+      "flagged": 253,
+      "precision": 0.4862,
+      "recall": 0.3052
+    },
+    "at_medium_band": {
+      "threshold": 0.1,
+      "flagged": 960,
+      "precision": 0.2365,
+      "recall": 0.5633
+    },
+    "band_counts": {
+      "Low": 3053,
+      "Medium": 707,
+      "High": 253
+    },
+    "calibration_curve": [
+      {
+        "mean_predicted": 0.0374,
+        "observed_rate": 0.0373,
+        "n": 402
+      },
+      {
+        "mean_predicted": 0.0437,
+        "observed_rate": 0.0299,
+        "n": 401
+      },
+      {
+        "mean_predicted": 0.0439,
+        "observed_rate": 0.0549,
+        "n": 401
+      },
+      {
+        "mean_predicted": 0.0465,
+        "observed_rate": 0.0374,
+        "n": 401
+      },
+      {
+        "mean_predicted": 0.0496,
+        "observed_rate": 0.0522,
+        "n": 402
+      },
+      {
+        "mean_predicted": 0.0582,
+        "observed_rate": 0.0823,
+        "n": 401
+      },
+      {
+        "mean_predicted": 0.0919,
+        "observed_rate": 0.0848,
+        "n": 401
+      },
+      {
+        "mean_predicted": 0.1016,
+        "observed_rate": 0.1047,
+        "n": 401
+      },
+      {
+        "mean_predicted": 0.1308,
+        "observed_rate": 0.1397,
+        "n": 401
+      },
+      {
+        "mean_predicted": 0.423,
+        "observed_rate": 0.3806,
+        "n": 402
+      }
+    ]
+  },
+  "robustness_any_admission": {
+    "prevalence": 0.0905,
+    "logistic_regression": {
+      "pr_auc": 0.1724,
+      "roc_auc": 0.6478
+    },
+    "xgboost": {
+      "pr_auc": 0.1827,
+      "roc_auc": 0.6575
+    }
+  },
+  "fairness": {
+    "note": "recall/precision at the High band; calibration = mean predicted vs observed rate; outreach share = share of the top-10% outreach list vs share of actual high-cost members",
+    "groups": {
+      "age_band": [
+        {
+          "group": "0-17",
+          "n": 365,
+          "prevalence": 0.0247,
+          "recall_high": 0.0,
+          "precision_high": 0.0,
+          "mean_predicted": 0.0416,
+          "observed_rate": 0.0247,
+          "share_of_outreach_list": 0.0,
+          "share_of_high_cost_members": 0.0223
+        },
+        {
+          "group": "18-39",
+          "n": 1200,
+          "prevalence": 0.0683,
+          "recall_high": 0.0488,
+          "precision_high": 1.0,
+          "mean_predicted": 0.0671,
+          "observed_rate": 0.0683,
+          "share_of_outreach_list": 0.01,
+          "share_of_high_cost_members": 0.2035
+        },
+        {
+          "group": "40-59",
+          "n": 1328,
+          "prevalence": 0.0836,
+          "recall_high": 0.2162,
+          "precision_high": 0.7059,
+          "mean_predicted": 0.078,
+          "observed_rate": 0.0836,
+          "share_of_outreach_list": 0.1546,
+          "share_of_high_cost_members": 0.2754
+        },
+        {
+          "group": "60+",
+          "n": 1120,
+          "prevalence": 0.1795,
+          "recall_high": 0.4726,
+          "precision_high": 0.4419,
+          "mean_predicted": 0.1901,
+          "observed_rate": 0.1795,
+          "share_of_outreach_list": 0.8354,
+          "share_of_high_cost_members": 0.4988
+        }
+      ],
+      "sex": [
+        {
+          "group": "F",
+          "n": 2035,
+          "prevalence": 0.1081,
+          "recall_high": 0.2682,
+          "precision_high": 0.4504,
+          "mean_predicted": 0.1082,
+          "observed_rate": 0.1081,
+          "share_of_outreach_list": 0.5212,
+          "share_of_high_cost_members": 0.5459
+        },
+        {
+          "group": "M",
+          "n": 1978,
+          "prevalence": 0.0925,
+          "recall_high": 0.3497,
+          "precision_high": 0.5246,
+          "mean_predicted": 0.0971,
+          "observed_rate": 0.0925,
+          "share_of_outreach_list": 0.4788,
+          "share_of_high_cost_members": 0.4541
+        }
+      ]
+    }
+  },
+  "model_version": "risk-xgboost-20261203-2e1e74",
+  "trained_at": "2026-12-03T13:07:12.535861+00:00"
+}

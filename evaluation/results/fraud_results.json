@@ -1,0 +1,98 @@
+{
+  "evaluation_period_claims": 2909,
+  "injected_in_period": 112,
+  "injected_by_family": {
+    "DUPLICATE": 28,
+    "PHANTOM": 27,
+    "UPCODING": 25,
+    "UNBUNDLING": 22,
+    "PROVIDER_SPIKE": 10
+  },
+  "capacity_rate": 0.05,
+  "k": 145,
+  "model_version": "fraud-iforest-20261203-1a1283",
+  "routing_threshold": 0.8619,
+  "scorers": {
+    "rule_only_baseline": {
+      "k": 145,
+      "true_positives": 36,
+      "precision_at_k": 0.2483,
+      "recall_overall": 0.3214,
+      "false_positive_rate": 0.039,
+      "recall_by_family": {
+        "DUPLICATE": 0.7143,
+        "PHANTOM": 0.0741,
+        "PROVIDER_SPIKE": 0.0,
+        "UNBUNDLING": 0.4545,
+        "UPCODING": 0.16
+      },
+      "recall_by_intensity": {
+        "high": 0.3929,
+        "low": 0.28,
+        "medium": 0.3235
+      },
+      "weekly": {
+        "weekly_capacity_rate": 0.05,
+        "flagged": 148,
+        "precision": 0.2568,
+        "recall": 0.3393
+      }
+    },
+    "isolation_forest_only": {
+      "k": 145,
+      "true_positives": 57,
+      "precision_at_k": 0.3931,
+      "recall_overall": 0.5089,
+      "false_positive_rate": 0.0315,
+      "recall_by_family": {
+        "DUPLICATE": 0.9643,
+        "PHANTOM": 0.2963,
+        "PROVIDER_SPIKE": 0.0,
+        "UNBUNDLING": 1.0,
+        "UPCODING": 0.0
+      },
+      "recall_by_intensity": {
+        "high": 0.7143,
+        "low": 0.46,
+        "medium": 0.4118
+      },
+      "weekly": {
+        "weekly_capacity_rate": 0.05,
+        "flagged": 148,
+        "precision": 0.3716,
+        "recall": 0.4911
+      }
+    },
+    "combined": {
+      "k": 145,
+      "true_positives": 58,
+      "precision_at_k": 0.4,
+      "recall_overall": 0.5179,
+      "false_positive_rate": 0.0311,
+      "recall_by_family": {
+        "DUPLICATE": 1.0,
+        "PHANTOM": 0.2593,
+        "PROVIDER_SPIKE": 0.0,
+        "UNBUNDLING": 1.0,
+        "UPCODING": 0.04
+      },
+      "recall_by_intensity": {
+        "high": 0.7143,
+        "low": 0.5,
+        "medium": 0.3824
+      },
+      "weekly": {
+        "weekly_capacity_rate": 0.05,
+        "flagged": 148,
+        "precision": 0.3716,
+        "recall": 0.4911
+      }
+    }
+  },
+  "at_routing_threshold": {
+    "flagged": 177,
+    "share_flagged": 0.0608,
+    "precision": 0.3277,
+    "recall": 0.5179
+  }
+}
