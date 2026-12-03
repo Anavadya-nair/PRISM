@@ -109,6 +109,7 @@ public class ClaimsController : PrismController
         var finals = decisions.GroupBy(d => d.ClaimId).Select(g => g.OrderBy(d => d.Id).Last()).ToList();
         var latencies = auto.Where(d => firstSeen.ContainsKey(d.ClaimId)).Select(d => (d.DecidedAt - firstSeen[d.ClaimId]).TotalSeconds).OrderBy(x => x).ToList();
         double P(double q) => latencies.Count == 0 ? 0 : latencies[Math.Min(latencies.Count - 1, (int)Math.Ceiling(q * latencies.Count) - 1)];
+        var inReview = byState.GetValueOrDefault(nameof(ClaimState.FraudReview)) + byState.GetValueOrDefault(nameof(ClaimState.SeniorReview));
         var paid = await _db.Claims.AsNoTracking().Where(c => c.State == ClaimState.Approved || c.State == ClaimState.PartiallyApproved)
             .Select(c => new { c.ClaimedAmount, c.FinalPayableAmount }).ToListAsync();
         return Ok(new
@@ -117,7 +118,9 @@ public class ClaimsController : PrismController
             total = byState.Values.Sum(),
             finalised = finals.Count,
             automated = finals.Count(d => d.Automated),
-            straightThroughRate = finals.Count == 0 ? 0 : Math.Round((double)finals.Count(d => d.Automated) / finals.Count, 4),
+            // Denominator = every claim that has been routed: decided, or waiting in a human review queue.
+            routed = finals.Count + inReview,
+            straightThroughRate = finals.Count + inReview == 0 ? 0 : Math.Round((double)finals.Count(d => d.Automated) / (finals.Count + inReview), 4),
             humanOverrides = finals.Count(d => d.OverridesEngine),
             decisionLatencySeconds = new { p50 = Math.Round(P(0.5), 2), p95 = Math.Round(P(0.95), 2), max = Math.Round(latencies.LastOrDefault(), 2), n = latencies.Count, cashlessTargetSeconds = 3600 },
             amounts = new { claimed = paid.Sum(p => p.ClaimedAmount), payable = paid.Sum(p => p.FinalPayableAmount ?? 0) },

@@ -91,7 +91,7 @@ export function Stats() {
     <Page title="Workflow metrics" subtitle="Straight-through processing and decision speed. Objective: cashless decisions within 1 hour.">
       <Grid>
         <Stat label="Claims" value={s.total.toLocaleString("en-IN")} hint={`${s.finalised.toLocaleString("en-IN")} decided`} />
-        <Stat label="Straight-through rate" value={pct(s.straightThroughRate)} hint={`${s.automated} decided by rules alone`} />
+        <Stat label="Straight-through rate" value={pct(s.straightThroughRate)} hint={`${s.automated.toLocaleString("en-IN")} of ${s.routed.toLocaleString("en-IN")} routed claims decided automatically`} />
         <Stat label="Decision time p50 / p95" value={`${fmtSec(s.decisionLatencySeconds.p50)} / ${fmtSec(s.decisionLatencySeconds.p95)}`} hint={`Automatic decisions, n = ${s.decisionLatencySeconds.n}`} />
         <Stat label="Reviewer overrides" value={s.humanOverrides} hint={`${s.waitingForFraudScore} waiting for a fraud score`} />
       </Grid>

@@ -241,6 +241,26 @@ public class ApiTests : IClassFixture<PrismFactory>
         Assert.Equal(HttpStatusCode.Unauthorized, r2.StatusCode);
     }
 
+    [Fact]
+    public async Task StraightThroughRateCountsClaimsWaitingInReview()
+    {
+        var officer = await As("officer@prism.local");
+        var r = await officer.PostAsJsonAsync("/api/claims/intake", ClaimBody("stp-1", "M1"));
+        var id = (await r.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("id").GetString()!;
+        _f.Ml.Score = 0.99;
+        try { await Process(id); }
+        finally { _f.Ml.Score = 0.10; }
+
+        var s = await (await officer.GetAsync("/api/claims/stats")).Content.ReadFromJsonAsync<JsonElement>();
+        var byState = s.GetProperty("byState");
+        int State(string k) => byState.TryGetProperty(k, out var v) ? v.GetInt32() : 0;
+        var inReview = State("FraudReview") + State("SeniorReview");
+        var routed = s.GetProperty("routed").GetInt32();
+        Assert.True(inReview >= 1);
+        Assert.Equal(s.GetProperty("finalised").GetInt32() + inReview, routed);
+        Assert.Equal(Math.Round((double)s.GetProperty("automated").GetInt32() / routed, 4), s.GetProperty("straightThroughRate").GetDouble());
+    }
+
     private async Task Process(string id)
     {
         using var scope = _f.Services.CreateScope();
