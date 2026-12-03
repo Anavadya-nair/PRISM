@@ -70,7 +70,7 @@ builder.Services.AddScoped<MemberPipeline>();
 builder.Services.AddScoped<DataSeeder>();
 builder.Services.AddHttpClient<MlClient>(c =>
 {
-    c.BaseAddress = new Uri(cfg["Ml:BaseUrl"] ?? "http://localhost:8000");
+    c.BaseAddress = new Uri(cfg["Ml:BaseUrl"] ?? "http://127.0.0.1:8000");
     c.Timeout = TimeSpan.FromSeconds(double.Parse(cfg["Ml:TimeoutSeconds"] ?? "20"));
 });
 if (!string.Equals(cfg["Worker:Enabled"], "false", StringComparison.OrdinalIgnoreCase))

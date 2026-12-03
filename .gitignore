@@ -39,3 +39,6 @@ appsettings.Local.json
 
 # Logs
 *.log
+
+# Local browser-test artefacts
+.playwright-mcp/

@@ -20,6 +20,9 @@ def band_of(p: float) -> str:
     return "Low"
 
 
+PROB_FLOOR, PROB_CEIL = 0.001, 0.99
+
+
 class CalibratedRiskModel:
     """Raw estimator + isotonic calibrator fitted on a later, held-out index date."""
 
@@ -35,7 +38,9 @@ class CalibratedRiskModel:
         return self.estimator.predict_proba(X[self.features])[:, 1]
 
     def fit_calibration(self, X: pd.DataFrame, y: np.ndarray) -> None:
-        self.calibrator = IsotonicRegression(out_of_bounds="clip", y_min=0.0, y_max=1.0)
+        # Bounded away from 0 and 1: isotonic regression gives exactly 1.0 to its top block when every calibration
+        # member in that block was high-cost, and a finite calibration year cannot justify certainty.
+        self.calibrator = IsotonicRegression(out_of_bounds="clip", y_min=PROB_FLOOR, y_max=PROB_CEIL)
         self.calibrator.fit(self.predict_raw(X), y)
 
     def predict_proba(self, X: pd.DataFrame) -> np.ndarray:

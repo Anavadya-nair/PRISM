@@ -134,7 +134,7 @@
         "n": 401
       },
       {
-        "mean_predicted": 0.423,
+        "mean_predicted": 0.4216,
         "observed_rate": 0.3806,
         "n": 402
       }
@@ -172,7 +172,7 @@
           "prevalence": 0.0683,
           "recall_high": 0.0488,
           "precision_high": 1.0,
-          "mean_predicted": 0.0671,
+          "mean_predicted": 0.067,
           "observed_rate": 0.0683,
           "share_of_outreach_list": 0.01,
           "share_of_high_cost_members": 0.2035
@@ -183,7 +183,7 @@
           "prevalence": 0.0836,
           "recall_high": 0.2162,
           "precision_high": 0.7059,
-          "mean_predicted": 0.078,
+          "mean_predicted": 0.0779,
           "observed_rate": 0.0836,
           "share_of_outreach_list": 0.1546,
           "share_of_high_cost_members": 0.2754
@@ -194,7 +194,7 @@
           "prevalence": 0.1795,
           "recall_high": 0.4726,
           "precision_high": 0.4419,
-          "mean_predicted": 0.1901,
+          "mean_predicted": 0.1898,
           "observed_rate": 0.1795,
           "share_of_outreach_list": 0.8354,
           "share_of_high_cost_members": 0.4988
@@ -207,7 +207,7 @@
           "prevalence": 0.1081,
           "recall_high": 0.2682,
           "precision_high": 0.4504,
-          "mean_predicted": 0.1082,
+          "mean_predicted": 0.1081,
           "observed_rate": 0.1081,
           "share_of_outreach_list": 0.5212,
           "share_of_high_cost_members": 0.5459
@@ -218,7 +218,7 @@
           "prevalence": 0.0925,
           "recall_high": 0.3497,
           "precision_high": 0.5246,
-          "mean_predicted": 0.0971,
+          "mean_predicted": 0.0969,
           "observed_rate": 0.0925,
           "share_of_outreach_list": 0.4788,
           "share_of_high_cost_members": 0.4541
@@ -227,5 +227,5 @@
     }
   },
   "model_version": "risk-xgboost-20261203-2e1e74",
-  "trained_at": "2026-12-03T13:07:12.535861+00:00"
+  "trained_at": "2026-12-03T13:45:17.377443+00:00"
 }
