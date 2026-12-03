@@ -318,7 +318,7 @@ export function Users() {
               {["Policyholder", "ClaimsOfficer", "FraudAnalyst", "Admin"].map(r => <option key={r} value={r}>{label(r)}</option>)}
             </select>
           </Field>
-          <Field label="Password" hint="8+ characters with a symbol"><input className={inputCls} type="password" required {...f("password")} /></Field>
+          <Field label="Password" hint="8+ characters: upper, lower, digit and symbol"><input className={inputCls} type="password" required {...f("password")} /></Field>
           {form.role === "Policyholder" && <Field label="Member ID"><input className={inputCls} required {...f("memberId")} /></Field>}
           <div className="flex items-end gap-3 md:col-span-5"><Button type="submit">Create user</Button><ErrorBox error={err} /></div>
         </form>

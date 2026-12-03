@@ -6,7 +6,7 @@ These tables are **team-built and illustrative**. They are not copied from any i
 |---|---|---|
 | `package_rates.csv` | Package (bundled) rate per admission type at a tier-2 city base, typical length of stay, ICU days, implant cost, accident flag, the diagnoses a package is clinically consistent with, and whether it falls under the 24-month specific-disease waiting period | Re-pricing, claim itemisation, adjudication (specific waiting), fraud rule "billed amount above package rate" and "procedure inconsistent with diagnosis" |
 | `room_rates.csv` | Room rent per day by room category, tier-2 base | Claim itemisation, room-rent cap checks |
-| `care_gap_rules.json` | Care-gap rules: condition, test, interval, citation | Backend care-gap engine (copied into the API's `Config` folder) |
+| `care_gap_rules.json` | Care-gap rules: condition, test, interval, citation | Backend care-gap engine (linked into the API build as `Reference/`) |
 
 City-tier multipliers applied on top of these base rates: tier 1 = 1.30, tier 2 = 1.00, tier 3 = 0.80.
 
