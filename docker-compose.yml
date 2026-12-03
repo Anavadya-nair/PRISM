@@ -1,0 +1,49 @@
+# Full PRISM stack: PostgreSQL, the scoring service, the API and the web app.
+#   docker compose up --build        then open http://localhost:8080
+# The first start runs the ML pipeline (synthetic data + training) before the API seeds the database.
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: prism
+      POSTGRES_USER: prism
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-prism-dev-password}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U prism -d prism"]
+      interval: 5s
+      retries: 20
+
+  ml:
+    build: { context: ., dockerfile: ml-service/Dockerfile }
+    volumes:
+      - generated:/app/data/generated
+      - artifacts:/app/ml-service/artifacts
+
+  api:
+    build: { context: ., dockerfile: backend/Dockerfile }
+    depends_on:
+      postgres: { condition: service_healthy }
+      ml: { condition: service_healthy }
+    environment:
+      Database__Provider: Postgres
+      ConnectionStrings__Postgres: Host=postgres;Port=5432;Database=prism;Username=prism;Password=${POSTGRES_PASSWORD:-prism-dev-password}
+      Ml__BaseUrl: http://ml:8000
+      Seed__Directory: /data/seed
+      Seed__DemoPassword: ${DEMO_PASSWORD:-Prism@2026}
+      Jwt__Key: ${JWT_KEY:-change-this-docker-dev-signing-key-0123456789}
+      Cors__Origins: http://localhost:8080
+    volumes:
+      - generated:/data:ro
+      - storage:/app/storage
+
+  web:
+    build: { context: frontend }
+    depends_on: [api]
+    ports: ["8080:80"]
+
+volumes:
+  pgdata:
+  generated:
+  artifacts:
+  storage:

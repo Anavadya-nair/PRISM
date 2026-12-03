@@ -1,0 +1,15 @@
+**/.git
+**/node_modules
+**/dist
+**/bin
+**/obj
+**/.venv
+**/__pycache__
+**/*.db
+**/*.db-*
+**/storage
+data/generated
+data/synthea
+ml-service/artifacts
+.playwright-mcp
+*.log
